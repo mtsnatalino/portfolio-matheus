@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROFILE } from '../js/config.js';
+import { I18N } from '../js/i18n.js';
+import { safeURL,escapeHTML } from '../js/profile.js';
+test('conteúdo de laboratório sem links e contatos inventados',()=>{assert.equal(PROFILE.name,'Matheus Pedro');assert.equal(PROFILE.projects.length,3);assert.ok(PROFILE.projects.every(p=>p.results.pt && p.results.en && !p.github && !p.demo));assert.deepEqual(PROFILE.contact,{email:'matheuspedro982@gmail.com',linkedin:'https://www.linkedin.com/in/matheus-pedro-611452288/',github:'https://github.com/mtsnatalino',resume:''});assert.equal(PROFILE.credentials.filter(c=>c.kind==='certification').length,1);});
+test('chaves de tradução completas nos dois idiomas',()=>{assert.deepEqual(Object.keys(I18N.pt),Object.keys(I18N.en));const html=fs.readFileSync('index.html','utf8');for(const match of html.matchAll(/data-i18n(?:-html)?="([^"]+)"/g)){assert.ok(I18N.pt[match[1]],match[1]);assert.ok(I18N.en[match[1]],match[1]);}});
+test('URLs perigosas rejeitadas e textos escapados',()=>{for(const url of ['javascript:alert(1)','//evil.example','data:text/html,test','https://example.com\nfoo','assets/../secrets'])assert.equal(safeURL(url,{image:true}),'');assert.equal(safeURL('assets/matheus/badge.png',{image:true}),'assets/matheus/badge.png');assert.equal(escapeHTML('<script>'),'&lt;script&gt;');});
+test('módulos locais e modelo referenciados existem',()=>{for(const file of fs.readdirSync('js')){const source=fs.readFileSync(path.join('js',file),'utf8');for(const m of source.matchAll(/(?:from\s*|import\s*\(?\s*)['"](\.\/[^'"]+)['"]/g))assert.ok(fs.existsSync(path.resolve('js',m[1])),`${file}: ${m[1]}`);}assert.ok(fs.statSync(PROFILE.avatar.url).size>0);});
+test('interface sem identidade ou resultados do autor original',()=>{const source=fs.readFileSync('index.html','utf8')+fs.readFileSync('js/config.js','utf8')+fs.readFileSync('js/profile.js','utf8')+fs.readFileSync('js/i18n.js','utf8');assert.doesNotMatch(source,/joaomesquita|jhotadev|StudyCam|OrbitCore|912500|38180/i);assert.match(source,/DAPENHA/);});

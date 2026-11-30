@@ -1,0 +1,3 @@
+SVG Logos — Gil Barbara, CC0. https://github.com/gilbarbara/logos
+Obtidos via https://github.com/iconify/icon-sets/blob/master/json/logos.json
+Marcas pertencem aos respectivos titulares. EventBridge Scheduler, Parameter Store e IAM Identity Center usam o logo da família de serviço correspondente. Símbolo de chat do Amazon Lex desenhado para este portfólio.
