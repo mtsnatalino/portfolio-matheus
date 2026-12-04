@@ -20,8 +20,8 @@ export const PROFILE = {
     "rotationY": 0
   },
   "about": {
-    "pt": "Sou estudante do último semestre de Análise e Desenvolvimento de Sistemas na FATEC e AWS Certified Cloud Practitioner, com foco em computação em nuvem, automação e soluções de atendimento com Amazon Connect. Tenho experiência em suporte N1 e N2, automação, testes e análise de incidentes. Participei do AWS re/Start e da formação em Amazon Connect da Campinho Digital. Hoje desenvolvo projetos práticos de arquitetura serverless e integração de sistemas. Busco uma oportunidade para contribuir com a equipe e continuar evoluindo em tecnologia.",
-    "en": "I am in the final semester of Systems Analysis and Development at FATEC and hold the AWS Certified Cloud Practitioner certification. My focus is cloud computing, automation and customer service solutions with Amazon Connect. My experience includes L1/L2 support, automation, software testing and incident analysis. I completed AWS re/Start and Amazon Connect training at Campinho Digital. I now build hands-on serverless architecture and integration projects, and seek an opportunity to contribute and keep growing in technology."
+    "pt": "Sou formado em Análise e Desenvolvimento de Sistemas pela FATEC e certificado AWS Certified Cloud Practitioner, com foco em Cloud Computing, Amazon Connect e Análise de Dados.\n\nTenho experiência profissional em suporte técnico N1 e N2, automação de processos de atendimento, testes de software e análise de incidentes.\n\nParticipei do programa AWS re/Start e da Trilha de Formação em Amazon Connect da Campinho Digital. Desenvolvo projetos práticos envolvendo arquitetura serverless, integração de sistemas, soluções de contact center, tratamento de dados e desenvolvimento de dashboards.\n\nBusco uma oportunidade profissional para aplicar meus conhecimentos, contribuir com soluções tecnológicas e continuar evoluindo nas áreas de Cloud e Dados.",
+    "en": "I hold a degree in Systems Analysis and Development from FATEC and the AWS Certified Cloud Practitioner certification, with a focus on Cloud Computing, Amazon Connect and Data Analytics.\n\nI have professional experience in L1 and L2 technical support, customer service process automation, software testing and incident analysis.\n\nI participated in the AWS re/Start program and the Amazon Connect Training Track at Campinho Digital. I develop hands-on projects involving serverless architecture, systems integration, contact center solutions, data preparation and dashboard development.\n\nI am seeking a professional opportunity to apply my knowledge, contribute to technology solutions and continue growing in Cloud and Data."
   },
   "services": [
     {
@@ -74,6 +74,24 @@ export const PROFILE = {
         "Git",
         "Testes / Testing"
       ]
+    },
+    {
+      "title": {
+        "pt": "DATA ANALYTICS & BI",
+        "en": "DATA ANALYTICS & BI"
+      },
+      "description": {
+        "pt": "Conhecimentos em tratamento, análise e visualização de dados, desenvolvimento de dashboards e acompanhamento de indicadores para apoiar a tomada de decisões.",
+        "en": "Knowledge of data preparation, analysis and visualization, dashboard development and metric tracking to support decision-making."
+      },
+      "skills": [
+        "Python",
+        "SQL",
+        "Pandas",
+        "Power BI",
+        "Excel",
+        "NumPy"
+      ]
     }
   ],
   "experience": [
@@ -116,8 +134,8 @@ export const PROFILE = {
         "en": "Systems Analysis and Development"
       },
       "description": {
-        "pt": "Curso Superior de Tecnologia · Último semestre. Formação em programação, análise de sistemas, bancos de dados, engenharia de software, redes e segurança da informação.",
-        "en": "Undergraduate technology degree · Final semester. Coursework in programming, systems analysis, databases, software engineering, networks and information security."
+        "pt": "Curso Superior de Tecnologia · Concluído. Formação em programação, análise de sistemas, bancos de dados, engenharia de software, redes e segurança da informação.",
+        "en": "Undergraduate technology degree · Completed. Coursework in programming, systems analysis, databases, software engineering, networks and information security."
       }
     },
     {
@@ -173,6 +191,12 @@ export const PROFILE = {
       "kind": "training",
       "image": "assets/matheus/badges/aws-restart.png",
       "url": "https://www.credly.com/badges/7ac069e2-2f75-4ab0-a737-165fcc43fbe8"
+    },
+    {
+      "name": "Dados do Zero: Excel, SQL, Python e AWS com Projetos Reais — Leandro Petrucelli",
+      "kind": "training",
+      "image": "assets/matheus/badges/udemy.svg",
+      "url": "https://www.udemy.com/certificate/UC-e2befacb-f2db-42e6-bf7d-818528e671b8/"
     }
   ],
   "projects": [
@@ -339,6 +363,59 @@ export const PROFILE = {
       "linkedin": "https://www.linkedin.com/in/matheus-pedro-611452288/details/projects/",
       "cover": "assets/matheus/projects/digital-chat.png",
       "video": "https://drive.google.com/file/d/1HkxlGqwDXH45beXzU8bX-Lp--o_1FDpI/view"
+    },
+    {
+      "id": "brasil-nas-copas",
+      "environment": "analytics",
+      "title": {
+        "pt": "Brasil nas Copas — Data Analytics",
+        "en": "Brazil at the World Cup — Data Analytics"
+      },
+      "category": {
+        "pt": "Análise de dados · Dashboard esportivo",
+        "en": "Data analytics · Football dashboard"
+      },
+      "description": {
+        "pt": "Dashboard de análise do desempenho do Brasil nas Copas de 2014, 2018 e 2022. Explora 17 jogos com indicadores de resultados, posse de bola, finalizações e gols esperados (xG).",
+        "en": "A dashboard analyzing Brazil’s performance at the 2014, 2018 and 2022 World Cups. It explores 17 matches through results, possession, shots and expected goals (xG)."
+      },
+      "steps": [
+        "Python · pandas",
+        "matplotlib · seaborn",
+        "HTML · CSS · JavaScript",
+        "Chart.js"
+      ],
+      "features": {
+        "pt": [
+          "Indicadores de desempenho e comparação entre as três Copas.",
+          "Visualizações de posse de bola, finalizações e gols esperados (xG).",
+          "Dashboard web com gráficos para explorar os dados."
+        ],
+        "en": [
+          "Performance indicators and comparisons across three World Cups.",
+          "Visualizations of possession, shots and expected goals (xG).",
+          "A web dashboard with charts to explore the data."
+        ]
+      },
+      "tech": [
+        "Python",
+        "pandas",
+        "matplotlib",
+        "seaborn",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Chart.js"
+      ],
+      "results": {
+        "pt": "Projeto de portfólio com análise de 17 jogos do Brasil em três Copas do Mundo: 2014, 2018 e 2022.",
+        "en": "Portfolio project analyzing 17 Brazil matches across three World Cups: 2014, 2018 and 2022."
+      },
+      "images": [],
+      "github": "",
+      "demo": "https://brasil-dados-copa.vercel.app/",
+      "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7430800937335615488/",
+      "cover": "assets/matheus/projects/brasil-nas-copas.png"
     }
   ],
   "skills": [

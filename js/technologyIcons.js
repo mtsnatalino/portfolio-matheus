@@ -1,4 +1,4 @@
-// Ícones locais: sem chamadas externas ao carregar os cartões.
+// Ícones locais das tecnologias.
 export const TECHNOLOGY_ICONS = {
   "Amazon Connect": "amazon-connect",
   "AWS Lambda": "aws-lambda",
@@ -15,5 +15,9 @@ export const TECHNOLOGY_ICONS = {
   "EventBridge Scheduler": "aws-eventbridge",
   "Amazon SNS": "aws-sns",
   "SSM Parameter Store": "aws-systems-manager",
-  "Amazon Lex": "amazon-lex"
+  "Amazon Lex": "amazon-lex",
+  "pandas": "pandas-icon",
+  "matplotlib": "matplotlib-icon",
+  "seaborn": "seaborn-icon",
+  "Chart.js": "chartjs"
 };

@@ -32,9 +32,9 @@ function faceTexture(draw) {
   return tex;
 }
 
-function cloudFace(ctx,label) {ctx.fillStyle='#111e32';ctx.fillRect(0,0,512,512);ctx.strokeStyle='#ffab45';ctx.lineWidth=12;ctx.strokeRect(65,65,382,382);ctx.fillStyle='#fff';ctx.font='bold 66px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,256,250);ctx.fillStyle='#ffab45';ctx.font='32px monospace';ctx.fillText('AWS · CLOUD',256,325);}
+function cloudFace(ctx,label,subtitle='AWS · CLOUD') {ctx.fillStyle='#111e32';ctx.fillRect(0,0,512,512);ctx.strokeStyle='#ffab45';ctx.lineWidth=12;ctx.strokeRect(65,65,382,382);ctx.fillStyle='#fff';ctx.font='bold 66px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,256,250);ctx.fillStyle='#ffab45';ctx.font='32px monospace';ctx.fillText(subtitle,256,325);}
 function linkedinFace(ctx){cloudFace(ctx,'CONNECT');}
-function tiktokFace(ctx){cloudFace(ctx,'LAMBDA');}
+function tiktokFace(ctx){cloudFace(ctx,'PYTHON','CODE · DATA');}
 
 function makeBlock(color, faceDraw) {
   const S = 2.3;

@@ -24,10 +24,7 @@ const dict = {
     "pt": "Sobre mim",
     "en": "About me"
   },
-  "about.text": {
-    "pt": "Sou estudante do último semestre de Análise e Desenvolvimento de Sistemas na FATEC e AWS Certified Cloud Practitioner, com foco em computação em nuvem, automação e soluções de atendimento com Amazon Connect. Tenho experiência em suporte N1 e N2, automação, testes e análise de incidentes. Participei do AWS re/Start e da formação em Amazon Connect da Campinho Digital. Hoje desenvolvo projetos práticos de arquitetura serverless e integração de sistemas. Busco uma oportunidade para contribuir com a equipe e continuar evoluindo em tecnologia.",
-    "en": "I am in the final semester of Systems Analysis and Development at FATEC and hold the AWS Certified Cloud Practitioner certification. My focus is cloud computing, automation and customer service solutions with Amazon Connect. My experience includes L1/L2 support, automation, software testing and incident analysis. I completed AWS re/Start and Amazon Connect training at Campinho Digital. I now build hands-on serverless architecture and integration projects, and seek an opportunity to contribute and keep growing in technology."
-  },
+  "about.text": PROFILE.about,
   "services.t1": {
     "pt": "O",
     "en": "What"
@@ -73,24 +70,24 @@ const dict = {
     "en": "My focus"
   },
   "duel.sub": {
-    "pt": "Conectando atendimento e automação na nuvem.",
-    "en": "Connecting customer service and cloud automation."
+    "pt": "Conectando soluções em nuvem e inteligência de dados.",
+    "en": "Connecting cloud solutions and data intelligence."
   },
   "duel.left": {
     "pt": "Atendimento digital",
     "en": "Digital customer service"
   },
   "duel.right": {
-    "pt": "Automação serverless",
-    "en": "Serverless automation"
+    "pt": "Data Analytics",
+    "en": "Data Analytics"
   },
   "duel.note": {
-    "pt": "Projetos práticos com Amazon Connect, Python e serviços AWS.",
-    "en": "Hands-on projects with Amazon Connect, Python and AWS services."
+    "pt": "Projetos práticos com Amazon Connect, Python e análise de dados.",
+    "en": "Hands-on projects with Amazon Connect, Python and data analytics."
   },
   "automation": {
-    "pt": "Automação",
-    "en": "Automation"
+    "pt": "Data",
+    "en": "Data"
   },
   "stack.title": {
     "pt": "Competências técnicas",

@@ -7,7 +7,7 @@ function applyLang(lang) {
   document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es' }[lang];
   const t = I18N[lang];
   renderProfile(lang);
-  document.title = `${PROFILE.name} | Cloud & Amazon Connect`;
+  document.title = `${PROFILE.name} | Cloud & Technology`;
   document.querySelector('meta[name="description"]').content = `${PROFILE.name} — ${PROFILE.title}`;
   document.querySelector('.theme-toggle').setAttribute('aria-label', lang === 'pt' ? 'Alternar tema claro/escuro' : 'Toggle light/dark theme');
   document.querySelector('.lang').setAttribute('aria-label',lang === 'pt' ? 'Idioma' : 'Language');
