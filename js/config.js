@@ -8,6 +8,7 @@ export const PROFILE = {
     "email": "matheuspedro982@gmail.com",
     "linkedin": "https://www.linkedin.com/in/matheus-pedro-611452288/",
     "github": "https://github.com/mtsnatalino",
+    "builderCenter": "https://builder.aws.com/community/@mtsnatalino",
     "resume": ""
   },
   "avatar": {
@@ -200,6 +201,58 @@ export const PROFILE = {
     }
   ],
   "projects": [
+    {
+      "id": "modo-emergencia",
+      "title": {
+        "pt": "Modo Emergência Dinâmico no Amazon Connect",
+        "en": "Dynamic Emergency Mode in Amazon Connect"
+      },
+      "category": {
+        "pt": "Contingência & automação serverless",
+        "en": "Contingency & serverless automation"
+      },
+      "description": {
+        "pt": "Controle dinâmico de contingência no Amazon Connect: ativa ou desativa avisos e encerramento emergencial em tempo real via SSM Parameter Store e AWS Lambda, sem editar o Contact Flow.",
+        "en": "Dynamic contingency control in Amazon Connect: enables or disables emergency notices and termination in real time via SSM Parameter Store and AWS Lambda, without editing the Contact Flow."
+      },
+      "steps": [
+        "Amazon Connect",
+        "Contact Flow",
+        "AWS Lambda (Python)",
+        "SSM Parameter Store",
+        "Fail-Safe",
+        "CloudWatch Logs"
+      ],
+      "features": {
+        "pt": [
+          "Ativação e desativação imediata do modo emergência alterando apenas um parâmetro no SSM Parameter Store, sem republicar o fluxo.",
+          "Função AWS Lambda em Python com política IAM de menor privilégio para leitura do estado operacional.",
+          "Tratamento fail-safe: em caso de erro na consulta, o Contact Flow mantém o atendimento normal e registra logs no CloudWatch."
+        ],
+        "en": [
+          "Instant emergency mode toggling by updating a single SSM Parameter Store value, without republishing the contact flow.",
+          "Python AWS Lambda function with a least-privilege IAM policy to read operational state.",
+          "Fail-safe handling: if the lookup fails, the Contact Flow continues normal routing and records logs in CloudWatch."
+        ]
+      },
+      "tech": [
+        "Amazon Connect",
+        "AWS Lambda",
+        "Python",
+        "SSM Parameter Store",
+        "AWS IAM",
+        "CloudWatch"
+      ],
+      "results": {
+        "pt": "Teste em laboratório: alternância em tempo real entre atendimento normal e modo emergência validada no Test Chat, com fail-safe e rastreabilidade no CloudWatch.",
+        "en": "Lab test: real-time switching between normal support and emergency mode validated in Test Chat, with fail-safe behavior and CloudWatch traceability."
+      },
+      "images": [],
+      "github": "",
+      "demo": "",
+      "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7538581584057278464/",
+      "cover": "assets/matheus/projects/modo-emergencia.png"
+    },
     {
       "id": "smart-csat",
       "title": {
@@ -493,5 +546,30 @@ export const PROFILE = {
     "pt": "Português nativo · Inglês: leitura intermediária, conversação em desenvolvimento.",
     "en": "Native Portuguese · English: intermediate reading, conversational skills in development."
   },
+  "articles": [
+    {
+      "id": "connect-real-time-analytics-self-service",
+      "platform": "AWS Builder Center",
+      "date": {
+        "pt": "Dezembro de 2026",
+        "en": "December 2026"
+      },
+      "title": {
+        "pt": "O que me chamou atenção na atualização de analytics em tempo real do Amazon Connect para autoatendimento",
+        "en": "What caught my attention in Amazon Connect's real-time analytics update for self-service"
+      },
+      "summary": {
+        "pt": "Reflexão técnica em inglês sobre a atualização do Amazon Connect que leva métricas em tempo real para jornadas de autoatendimento e IA, ajudando a identificar gargalos antes que impactem a fila humana.",
+        "en": "Technical article exploring Amazon Connect's real-time analytics update for self-service and AI journeys, highlighting how live visibility helps spot flow bottlenecks before they impact human queues."
+      },
+      "tags": [
+        "Amazon Connect",
+        "Real-Time Analytics",
+        "Self-Service",
+        "AI"
+      ],
+      "url": "https://builder.aws.com/content/3NmeHUNtte6O5VDn9ZJCePExtol/what-caught-my-attention-in-amazon-connects-real-time-analytics-update-for-self-service"
+    }
+  ],
   "certificationsURL": "https://www.linkedin.com/in/matheus-pedro-611452288/details/certifications/"
 };

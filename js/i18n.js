@@ -12,6 +12,10 @@ const dict = {
     "pt": "Projetos",
     "en": "Projects"
   },
+  "nav.articles": {
+    "pt": "Artigos",
+    "en": "Articles"
+  },
   "nav.contact": {
     "pt": "Contato",
     "en": "Contact"
@@ -64,6 +68,14 @@ const dict = {
   "projects.title": {
     "pt": "Projetos",
     "en": "Projects"
+  },
+  "articles.title": {
+    "pt": "Artigos & publicações",
+    "en": "Articles & publications"
+  },
+  "articles.sub": {
+    "pt": "AWS Builder Center",
+    "en": "AWS Builder Center"
   },
   "duel.kicker": {
     "pt": "Minha área de atuação",
