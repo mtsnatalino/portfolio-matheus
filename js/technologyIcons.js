@@ -1,6 +1,7 @@
 // Ícones locais das tecnologias.
 export const TECHNOLOGY_ICONS = {
   "Amazon Connect": "amazon-connect",
+  "AWS CloudFormation": "aws-cloudformation",
   "AWS Lambda": "aws-lambda",
   "API Gateway": "aws-api-gateway",
   "DynamoDB": "aws-dynamodb",

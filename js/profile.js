@@ -39,7 +39,23 @@ export function renderProfile(lang = 'pt') {
   const projects=document.getElementById('projects-content');
   if(projects && !projects.children.length) projects.innerHTML=P.projects.map(p=>`<article class="pcard featured" data-project="${e(p.id)}"><div class="project-cover">${safeURL(p.cover,{image:true})?`<img src="${e(p.cover)}" alt="${e(t(p.title))}" loading="lazy" decoding="async" width="640" height="400" />`:''}</div><p class="pnum"></p><h3></h3><p class="pcat"></p><p class="pdesc"></p>${techTags(p.tech)}<a class="project-open" href="#detail-${e(p.id)}"></a></article>`).join('');
   projects?.querySelectorAll('.pcard').forEach((el,i)=>{const p=P.projects[i];el.querySelector('.pnum').textContent=p.environment==='analytics'?label('Projeto de portfólio · Data Analytics','Portfolio project · Data Analytics'):label('Projeto prático · Laboratório','Hands-on project · Laboratory');el.querySelector('h3').textContent=t(p.title);el.querySelector('.pcat').textContent=t(p.category);el.querySelector('.pdesc').textContent=t(p.description);el.querySelector('.project-open').textContent=label('Explorar arquitetura e detalhes','Explore architecture and details');});
-  set('project-details',`<p class="lab-note">${label('Projetos práticos de portfólio em cloud e análise de dados. As soluções AWS foram desenvolvidas e testadas em laboratório; seus indicadores são de testes, sem resultados comerciais ou de produção.','Hands-on portfolio projects in cloud and data analytics. AWS solutions were built and tested in a laboratory; their metrics are test results, not commercial or production outcomes.')}</p>`+P.projects.map(p=>`<article class="project-detail" id="detail-${e(p.id)}"><div class="detail-heading"><p class="eyebrow">${e(t(p.category))}</p><h2>${e(t(p.title))}</h2><p>${e(t(p.description))}</p></div><h3>${label('Fluxo da solução','Solution flow')}</h3><ol class="architecture-flow">${p.steps.map(x=>`<li>${e(x)}</li>`).join('')}</ol><ul class="feature-list">${t(p.features).map(x=>`<li>${e(x)}</li>`).join('')}</ul><p class="lab-result">${e(t(p.results))}</p>${techTags(p.tech)}<div class="plinks">${external(p.github,'GitHub')}${external(p.demo,label('Acessar site do projeto','Visit project website'))}</div><div class="project-publication">${external(p.linkedin,label('Ver projeto no LinkedIn','View project on LinkedIn'))}${external(p.video,label('Ver vídeo do projeto','Watch project video'))}</div></article>`).join(''));
+  const renderProjectMedia = p => {
+    const imgs = (p.images || []).filter(item => safeURL(item.src, { image: true }));
+    const videoSrc = safeURL(p.localVideo, { image: true });
+    if (!imgs.length && !videoSrc) return '';
+    const hasBoth = imgs.length && videoSrc;
+    const tabs = hasBoth
+      ? `<div class="media-tabs" role="tablist" aria-label="${label('Mídia do projeto', 'Project media')}"><button type="button" class="media-tab active" role="tab" aria-selected="true" data-media-target="gallery">${label(`Galeria do projeto (${imgs.length})`, `Project gallery (${imgs.length})`)}</button><button type="button" class="media-tab" role="tab" aria-selected="false" data-media-target="video">${label('Assistir vídeo demo', 'Watch demo video')}</button></div>`
+      : `<h3>${imgs.length ? label('Galeria do projeto', 'Project gallery') : label('Vídeo do projeto', 'Project video')}</h3>`;
+    const galleryPanel = imgs.length
+      ? `<div class="media-panel" data-media-panel="gallery"><div class="project-gallery">${imgs.map(item => { const cap = t(item.caption); return `<button type="button" class="gallery-item" data-gallery-src="${e(item.src)}" data-caption="${e(cap)}"><img src="${e(item.src)}" alt="${e(cap)}" width="640" height="400" loading="lazy" decoding="async" /><span class="gallery-caption">${e(cap)}</span></button>`; }).join('')}</div></div>`
+      : '';
+    const videoPanel = videoSrc
+      ? `<div class="media-panel" data-media-panel="video" ${imgs.length ? 'hidden' : ''}><div class="project-video-wrap"><video class="project-video" controls preload="none" playsinline ${safeURL(p.cover, { image: true }) ? `poster="${e(p.cover)}"` : ''}><source src="${e(videoSrc)}" type="video/mp4" /></video></div></div>`
+      : '';
+    return `<div class="project-media">${tabs}${galleryPanel}${videoPanel}</div>`;
+  };
+  set('project-details',`<p class="lab-note">${label('Projetos práticos de portfólio em cloud e análise de dados. As soluções AWS foram desenvolvidas e testadas em laboratório; seus indicadores são de testes, sem resultados comerciais ou de produção.','Hands-on portfolio projects in cloud and data analytics. AWS solutions were built and tested in a laboratory; their metrics are test results, not commercial or production outcomes.')}</p>`+P.projects.map(p=>`<article class="project-detail" id="detail-${e(p.id)}"><div class="detail-heading"><p class="eyebrow">${e(t(p.category))}</p><h2>${e(t(p.title))}</h2><p>${e(t(p.description))}</p></div><h3>${label('Fluxo da solução','Solution flow')}</h3><ol class="architecture-flow">${p.steps.map(x=>`<li>${e(x)}</li>`).join('')}</ol><ul class="feature-list">${t(p.features).map(x=>`<li>${e(x)}</li>`).join('')}</ul><p class="lab-result">${e(t(p.results))}</p>${renderProjectMedia(p)}${techTags(p.tech)}<div class="plinks">${external(p.github,'GitHub')}${external(p.demo,label('Acessar site do projeto','Visit project website'))}</div><div class="project-publication">${external(p.linkedin,label('Ver projeto no LinkedIn','View project on LinkedIn'))}${external(p.video,label('Ver vídeo do projeto','Watch project video'))}</div></article>`).join(''));
   set('articles-content',(P.articles||[]).map(a=>`<article class="article-card"><p class="eyebrow article-meta">${e(a.platform)} · ${e(t(a.date))}</p><h3>${e(t(a.title))}</h3><p class="article-summary">${e(t(a.summary))}</p>${tags(a.tags||[])}<div class="article-actions">${external(a.url,label('Ler artigo completo','Read full article'))}</div></article>`).join(''));
   set('articles-more',external(P.contact.builderCenter,label('Ver perfil no AWS Builder Center','View AWS Builder Center profile')));
   set('skills-content',P.skills.map(s=>`<div class="tech-group"><h3>${e(t(s.title))}</h3>${tags(s.items)}</div>`).join(''));
@@ -50,6 +66,14 @@ export function renderProfile(lang = 'pt') {
 }
 if(typeof document!=='undefined') {
   document.addEventListener('click',event=>{
+    const tab=event.target.closest('.media-tab');
+    if(tab){
+      const wrap=tab.closest('.project-media');
+      const target=tab.dataset.mediaTarget;
+      wrap?.querySelectorAll('.media-tab').forEach(btn=>{const active=btn===tab;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',String(active));});
+      wrap?.querySelectorAll('.media-panel').forEach(panel=>{const show=panel.dataset.mediaPanel===target;panel.hidden=!show;const vid=panel.querySelector('video');if(vid){if(show && vid.preload==='none'){vid.preload='metadata';vid.load();}else if(!show){vid.pause();}}});
+      return;
+    }
     const button=event.target.closest('.gallery-item');const dialog=document.getElementById('gallery-dialog');
     if(button && dialog){const image=dialog.querySelector('img');image.src=button.dataset.gallerySrc;image.alt=button.dataset.caption;dialog.querySelector('p').textContent=button.dataset.caption;dialog.showModal();}
     if(event.target.closest('.gallery-close') || event.target===dialog) dialog?.close();

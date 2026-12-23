@@ -74,5 +74,18 @@ body{font-size:1rem}button,a{touch-action:manipulation}a:focus-visible,button:fo
 .articles-more{display:flex;justify-content:center;margin-top:2.2rem}
 @media(hover:hover) and (pointer:fine){.article-card:hover{transform:translateY(-4px);border-color:var(--accent)}}
 @media(max-width:860px){.articles-section{padding:4rem 1rem}.article-card{padding:1.4rem}}
+.project-media{margin:2rem 0}
+.media-tabs{display:inline-flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.25rem}
+.media-tab{padding:.7rem 1.15rem;border:1px solid var(--pill-border);border-radius:8px;background:transparent;color:var(--muted);font-weight:600;font-size:.9rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.media-tab:hover{border-color:var(--accent);color:var(--text)}
+.media-tab.active{background:var(--pill-bg);border-color:var(--accent);color:var(--accent)}
+.gallery-item{padding:0;border:1px solid var(--pill-border);background:var(--pill-bg);color:var(--text);text-align:left;cursor:pointer;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.gallery-item:hover{transform:translateY(-3px);border-color:var(--accent)}
+.gallery-caption{padding:.75rem .9rem;font-size:.82rem;line-height:1.45;color:var(--muted)}
+.project-video-wrap{border:1px solid var(--pill-border);border-radius:12px;overflow:hidden;background:#000;max-width:920px}
+.project-video{display:block;width:100%;max-height:72vh;background:#000}
+.project-detail,.articles-section{content-visibility:auto;contain-intrinsic-size:1px 700px}
+
+
 
 

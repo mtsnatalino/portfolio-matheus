@@ -202,6 +202,86 @@ export const PROFILE = {
   ],
   "projects": [
     {
+      "id": "ai-agents-connect",
+      "title": {
+        "pt": "Agente de IA com MCP & Agent Screen Pop no Amazon Connect",
+        "en": "Amazon Connect AI Agents with MCP & Agent Screen Pop"
+      },
+      "category": {
+        "pt": "AI Agents · MCP & Autoatendimento",
+        "en": "AI Agents · MCP & Self-Service"
+      },
+      "description": {
+        "pt": "Autoatendimento com Agente de IA Orquestrador no Amazon Connect integrado ao Amazon Lex, S3 Knowledge Base e API serverless via MCP (Bedrock AgentCore Gateway), com confirmação humana e handoff inteligente no Agent Workspace.",
+        "en": "Self-service Orchestration AI Agent in Amazon Connect integrated with Amazon Lex, S3 Knowledge Base, and a serverless API via MCP (Bedrock AgentCore Gateway), featuring user confirmation and intelligent Agent Workspace handoff."
+      },
+      "steps": [
+        "Test Chat / Amazon Lex",
+        "AI Agent (Connect)",
+        "S3 Knowledge Base",
+        "Bedrock AgentCore (MCP)",
+        "API Gateway · Lambda · DynamoDB",
+        "Escalate · Agent Screen Pop"
+      ],
+      "features": {
+        "pt": [
+          "Infraestrutura 100% serverless provisionada via AWS CloudFormation (pilhas aninhadas para Connect, AI Agents, AgentCore Gateway MCP, S3 KB, Hotel API e Agent Screen Pop).",
+          "Consulta dinâmica de hotéis e operações reais de criação/alteração de reservas na API via MCP (Amazon Bedrock AgentCore Gateway).",
+          "User Confirmation obrigatório antes de operações de escrita (createBooking e modifyReservation), evitando alterações sem permissão do cliente.",
+          "Escalação inteligente (tool Escalate) para o Agent Workspace, preenchendo automaticamente o Agent Screen Pop com motivo, intenção, sentimento e resumo."
+        ],
+        "en": [
+          "100% serverless infrastructure provisioned via AWS CloudFormation (nested stacks for Connect, AI Agents, AgentCore Gateway MCP, S3 KB, Hotel API, and Agent Screen Pop).",
+          "Dynamic hotel lookup and real booking creation/modification via MCP (Amazon Bedrock AgentCore Gateway).",
+          "Mandatory User Confirmation before write operations (createBooking and modifyReservation), preventing unintended changes.",
+          "Intelligent handoff (Escalate tool) to Agent Workspace, auto-populating the Agent Screen Pop with reason, customer intent, sentiment, and summary."
+        ]
+      },
+      "tech": [
+        "Amazon Connect",
+        "Amazon Lex",
+        "AWS CloudFormation",
+        "AWS Lambda",
+        "API Gateway",
+        "DynamoDB",
+        "AWS IAM",
+        "CloudWatch",
+        "Python"
+      ],
+      "results": {
+        "pt": "Teste em laboratório: reserva real (RES-6V26GD), alteração de reserva (RES-2026-000102) com User Confirmation e escalação complexa (complex_booking) validados ponta a ponta com Agent Screen Pop.",
+        "en": "Lab test: real booking (RES-6V26GD), reservation update (RES-2026-000102) with User Confirmation, and complex escalation (complex_booking) validated end-to-end with Agent Screen Pop."
+      },
+      "images": [
+        {
+          "src": "assets/matheus/projects/ai-agents-comparativo-mcp.png",
+          "caption": {
+            "pt": "Operações reais via MCP: criação de reserva (RES-6V26GD) e alteração de check-out (RES-2026-000102) protegidas por User Confirmation.",
+            "en": "Real MCP API operations: booking creation (RES-6V26GD) and check-out update (RES-2026-000102) protected by User Confirmation."
+          }
+        },
+        {
+          "src": "assets/matheus/projects/ai-agents-screen-pop.png",
+          "caption": {
+            "pt": "Agent Workspace recebendo escalação complexa com Agent Screen Pop preenchido automaticamente pela IA (motivo, intenção, sentimento e resumo).",
+            "en": "Agent Workspace receiving a complex escalation with AI-populated Agent Screen Pop (reason, intent, sentiment, and summary)."
+          }
+        },
+        {
+          "src": "assets/matheus/projects/ai-agents-cloudformation.png",
+          "caption": {
+            "pt": "Infraestrutura 100% serverless provisionada via CloudFormation (Connect, AI Agents, AgentCore Gateway MCP, S3 KB, Hotel API e Screen Pop).",
+            "en": "100% serverless infrastructure provisioned via CloudFormation (Connect, AI Agents, AgentCore Gateway MCP, S3 KB, Hotel API, and Screen Pop)."
+          }
+        }
+      ],
+      "localVideo": "assets/matheus/projects/ai-agents-demo.mp4",
+      "github": "",
+      "demo": "",
+      "linkedin": "https://www.linkedin.com/in/matheus-pedro-611452288/",
+      "cover": "assets/matheus/projects/ai-agents-connect.png"
+    },
+    {
       "id": "modo-emergencia",
       "title": {
         "pt": "Modo Emergência Dinâmico no Amazon Connect",
@@ -488,6 +568,7 @@ export const PROFILE = {
         "Amazon SNS",
         "Amazon EventBridge",
         "AWS IAM",
+        "AWS CloudFormation",
         "AWS Systems Manager",
         "IAM Identity Center",
         "Serverless"
